@@ -28,8 +28,12 @@ class MayTinh:
             raise ValueError("Không thể tính căn bậc hai của số âm")
         return math.sqrt(a)
 
+    def trung_binh(self, *so):
+        """Tính trung bình cộng của các số."""
+        return sum(so) / len(so)
 
-CACH_DUNG = "Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B | sqrt A"
+
+CACH_DUNG = "Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B | sqrt A | average A B..."
 
 
 def chay(argv):
@@ -46,6 +50,7 @@ def chay(argv):
         "divide": (may_tinh.chia, 2),
         "power": (may_tinh.luy_thua, 2),
         "sqrt": (may_tinh.can_bac_hai, 1),
+        "average": (may_tinh.trung_binh, -1),
     }
 
     if len(argv) < 2 or argv[1] not in OPERATIONS:
@@ -54,7 +59,11 @@ def chay(argv):
 
     ham, so_tham_so = OPERATIONS[argv[1]]
 
-    if len(argv) != 2 + so_tham_so:
+    if so_tham_so == -1:
+        if len(argv) < 3:
+            print("Cách dùng: python calc.py average A B...")
+            return 1
+    elif len(argv) != 2 + so_tham_so:
         print("Cách dùng: python calc.py sqrt A" if so_tham_so == 1 else CACH_DUNG)
         return 1
 

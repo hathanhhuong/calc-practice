@@ -64,6 +64,17 @@ class TestMayTinh(unittest.TestCase):
         exit_code = chay(["calc.py", "sqrt", "abc"])
         self.assertEqual(exit_code, 1)
 
+    def test_trung_binh(self):
+        self.assertEqual(self.may_tinh.trung_binh(2, 4, 6), 4)
+
+    def test_trung_binh_danh_sach_rong_bao_loi(self):
+        with self.assertRaises(ZeroDivisionError):
+            self.may_tinh.trung_binh()
+
+    def test_chay_average_dau_vao_khong_hop_le(self):
+        exit_code = chay(["calc.py", "average", "a", "b"])
+        self.assertEqual(exit_code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

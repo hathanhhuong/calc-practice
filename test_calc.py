@@ -25,6 +25,13 @@ class TestMayTinh(unittest.TestCase):
     def test_luy_thua(self):
         self.assertEqual(self.may_tinh.luy_thua(2, 3), 8)
 
+    def test_can_bac_hai(self):
+        self.assertEqual(self.may_tinh.can_bac_hai(9), 3)
+
+    def test_can_bac_hai_am_bao_loi(self):
+        with self.assertRaises(ValueError):
+            self.may_tinh.can_bac_hai(-4)
+
     def test_chay_version(self):
         exit_code = chay(["calc.py", "--version"])
         self.assertEqual(exit_code, 0)
@@ -44,6 +51,14 @@ class TestMayTinh(unittest.TestCase):
     def test_chay_power(self):
         exit_code = chay(["calc.py", "power", "2", "3"])
         self.assertEqual(exit_code, 0)
+
+    def test_chay_sqrt(self):
+        exit_code = chay(["calc.py", "sqrt", "9"])
+        self.assertEqual(exit_code, 0)
+
+    def test_chay_sqrt_am_bao_loi(self):
+        exit_code = chay(["calc.py", "sqrt", "-4"])
+        self.assertEqual(exit_code, 1)
 
 
 if __name__ == "__main__":

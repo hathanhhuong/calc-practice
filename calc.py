@@ -1,3 +1,4 @@
+import math
 import sys
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
@@ -21,6 +22,11 @@ class MayTinh:
     def luy_thua(self, a, b):
         return a ** b
 
+    def can_bac_hai(self, a):
+        if a < 0:
+            raise ValueError("Không thể tính căn bậc hai của số âm")
+        return math.sqrt(a)
+
 
 def chay(argv):
     may_tinh = MayTinh()
@@ -29,8 +35,19 @@ def chay(argv):
         print("calc 1.0.0")
         return 0
 
+    if len(argv) >= 2 and argv[1] == "sqrt":
+        if len(argv) != 3:
+            print("Cách dùng: python calc.py sqrt A")
+            return 1
+        try:
+            print(may_tinh.can_bac_hai(float(argv[2])))
+        except ValueError:
+            print("Lỗi: Không thể tính căn bậc hai của số âm")
+            return 1
+        return 0
+
     if len(argv) != 4:
-        print("Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B")
+        print("Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B | sqrt A")
         return 1
 
     phep_tinh, a, b = argv[1], float(argv[2]), float(argv[3])

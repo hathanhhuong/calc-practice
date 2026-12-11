@@ -1,12 +1,43 @@
 import unittest
-from calc import add, divide
+from calc import MayTinh, chay
 
-class TestCalc(unittest.TestCase):
-    def test_add(self):
-        self.assertEqual(add(2, 3), 5)
 
-    def test_divide(self):
-        self.assertEqual(divide(6, 3), 2)
+class TestMayTinh(unittest.TestCase):
+    def setUp(self):
+        self.may_tinh = MayTinh()
+
+    def test_cong(self):
+        self.assertEqual(self.may_tinh.cong(2, 3), 5)
+
+    def test_tru(self):
+        self.assertEqual(self.may_tinh.tru(5, 3), 2)
+
+    def test_nhan(self):
+        self.assertEqual(self.may_tinh.nhan(4, 3), 12)
+
+    def test_chia(self):
+        self.assertEqual(self.may_tinh.chia(6, 3), 2)
+
+    def test_chia_cho_khong_bao_loi(self):
+        with self.assertRaises(ZeroDivisionError):
+            self.may_tinh.chia(6, 0)
+
+    def test_chay_version(self):
+        exit_code = chay(["calc.py", "--version"])
+        self.assertEqual(exit_code, 0)
+
+    def test_chay_subtract(self):
+        exit_code = chay(["calc.py", "subtract", "5", "3"])
+        self.assertEqual(exit_code, 0)
+
+    def test_chay_multiply(self):
+        exit_code = chay(["calc.py", "multiply", "4", "3"])
+        self.assertEqual(exit_code, 0)
+
+    def test_chay_chia_cho_khong(self):
+        exit_code = chay(["calc.py", "divide", "10", "0"])
+        self.assertEqual(exit_code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

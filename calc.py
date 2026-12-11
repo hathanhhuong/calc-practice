@@ -31,20 +31,21 @@ def chay(argv):
         return 1
 
     phep_tinh, a, b = argv[1], float(argv[2]), float(argv[3])
-    if phep_tinh == "add":
-        print(may_tinh.cong(a, b))
-    elif phep_tinh == "subtract":
-        print(may_tinh.tru(a, b))
-    elif phep_tinh == "multiply":
-        print(may_tinh.nhan(a, b))
-    elif phep_tinh == "divide":
-        try:
-            print(may_tinh.chia(a, b))
-        except ZeroDivisionError:
-            print("Lỗi: Không thể chia cho 0")
-            return 1
-    else:
+    cac_phep_tinh = {
+        "add": may_tinh.cong,
+        "subtract": may_tinh.tru,
+        "multiply": may_tinh.nhan,
+        "divide": may_tinh.chia,
+    }
+
+    if phep_tinh not in cac_phep_tinh:
         print("Phép tính không hỗ trợ")
+        return 1
+
+    try:
+        print(cac_phep_tinh[phep_tinh](a, b))
+    except ZeroDivisionError:
+        print("Lỗi: Không thể chia cho 0")
         return 1
     return 0
 

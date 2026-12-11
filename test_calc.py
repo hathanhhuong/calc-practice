@@ -60,6 +60,10 @@ class TestMayTinh(unittest.TestCase):
         exit_code = chay(["calc.py", "sqrt", "-4"])
         self.assertEqual(exit_code, 1)
 
+    def test_chay_sqrt_dau_vao_khong_hop_le(self):
+        exit_code = chay(["calc.py", "sqrt", "abc"])
+        self.assertEqual(exit_code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

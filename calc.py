@@ -23,9 +23,13 @@ class MayTinh:
         return a ** b
 
     def can_bac_hai(self, a):
+        """Tính căn bậc hai của a."""
         if a < 0:
             raise ValueError("Không thể tính căn bậc hai của số âm")
         return math.sqrt(a)
+
+
+CACH_DUNG = "Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B | sqrt A"
 
 
 def chay(argv):
@@ -35,38 +39,38 @@ def chay(argv):
         print("calc 1.0.0")
         return 0
 
-    if len(argv) >= 2 and argv[1] == "sqrt":
-        if len(argv) != 3:
-            print("Cách dùng: python calc.py sqrt A")
-            return 1
-        try:
-            print(may_tinh.can_bac_hai(float(argv[2])))
-        except ValueError:
-            print("Lỗi: Không thể tính căn bậc hai của số âm")
-            return 1
-        return 0
-
-    if len(argv) != 4:
-        print("Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B | sqrt A")
-        return 1
-
-    phep_tinh, a, b = argv[1], float(argv[2]), float(argv[3])
-    cac_phep_tinh = {
-        "add": may_tinh.cong,
-        "subtract": may_tinh.tru,
-        "multiply": may_tinh.nhan,
-        "divide": may_tinh.chia,
-        "power": may_tinh.luy_thua,
+    OPERATIONS = {
+        "add": (may_tinh.cong, 2),
+        "subtract": (may_tinh.tru, 2),
+        "multiply": (may_tinh.nhan, 2),
+        "divide": (may_tinh.chia, 2),
+        "power": (may_tinh.luy_thua, 2),
+        "sqrt": (may_tinh.can_bac_hai, 1),
     }
 
-    if phep_tinh not in cac_phep_tinh:
-        print("Phép tính không hỗ trợ")
+    if len(argv) < 2 or argv[1] not in OPERATIONS:
+        print(CACH_DUNG)
+        return 1
+
+    ham, so_tham_so = OPERATIONS[argv[1]]
+
+    if len(argv) != 2 + so_tham_so:
+        print("Cách dùng: python calc.py sqrt A" if so_tham_so == 1 else CACH_DUNG)
         return 1
 
     try:
-        print(cac_phep_tinh[phep_tinh](a, b))
+        cac_so = [float(x) for x in argv[2:]]
+    except ValueError:
+        print("Lỗi: Dữ liệu đầu vào không hợp lệ, phải là số")
+        return 1
+
+    try:
+        print(ham(*cac_so))
     except ZeroDivisionError:
         print("Lỗi: Không thể chia cho 0")
+        return 1
+    except ValueError:
+        print("Lỗi: Không thể tính căn bậc hai của số âm")
         return 1
     return 0
 

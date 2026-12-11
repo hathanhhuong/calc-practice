@@ -18,6 +18,9 @@ class MayTinh:
     def chia(self, a, b):
         return a / b
 
+    def luy_thua(self, a, b):
+        return a ** b
+
 
 def chay(argv):
     may_tinh = MayTinh()
@@ -27,7 +30,7 @@ def chay(argv):
         return 0
 
     if len(argv) != 4:
-        print("Cách dùng: python calc.py [--version] | add|subtract|multiply|divide A B")
+        print("Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B")
         return 1
 
     phep_tinh, a, b = argv[1], float(argv[2]), float(argv[3])
@@ -36,6 +39,7 @@ def chay(argv):
         "subtract": may_tinh.tru,
         "multiply": may_tinh.nhan,
         "divide": may_tinh.chia,
+        "power": may_tinh.luy_thua,
     }
 
     if phep_tinh not in cac_phep_tinh:

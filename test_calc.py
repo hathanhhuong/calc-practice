@@ -22,6 +22,9 @@ class TestMayTinh(unittest.TestCase):
         with self.assertRaises(ZeroDivisionError):
             self.may_tinh.chia(6, 0)
 
+    def test_luy_thua(self):
+        self.assertEqual(self.may_tinh.luy_thua(2, 3), 8)
+
     def test_chay_version(self):
         exit_code = chay(["calc.py", "--version"])
         self.assertEqual(exit_code, 0)
@@ -37,6 +40,10 @@ class TestMayTinh(unittest.TestCase):
     def test_chay_chia_cho_khong(self):
         exit_code = chay(["calc.py", "divide", "10", "0"])
         self.assertEqual(exit_code, 1)
+
+    def test_chay_power(self):
+        exit_code = chay(["calc.py", "power", "2", "3"])
+        self.assertEqual(exit_code, 0)
 
 
 if __name__ == "__main__":

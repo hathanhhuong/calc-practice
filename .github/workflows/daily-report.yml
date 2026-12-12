@@ -1,0 +1,20 @@
+name: Daily report
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 01:00 UTC = 8:00 sáng giờ Việt Nam
+  workflow_dispatch:       # cho phép bấm chạy tay
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      id-token: write
+    steps:
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "Tóm tắt các commit hôm qua và các issue đang mở trong ${{ github.repository }}. Viết bằng tiếng Việt, tối đa 10 gạch đầu dòng."
+          claude_args: |
+            --permission-mode dontAsk
+            --allowedTools "mcp__github__list_commits,mcp__github__list_issues"

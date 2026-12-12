@@ -10,6 +10,6 @@ path = data.get("tool_input", {}).get("file_path", "").replace("\\", "/")
 
 if path == ".env" or path.endswith("/.env"):
     print("Không được sửa .env. Hãy hỏi người dùng nếu cần đổi cấu hình.", file=sys.stderr)
-    sys.exit(1)
+    sys.exit(2)
 
 sys.exit(0)

@@ -32,8 +32,12 @@ class MayTinh:
         """Tính trung bình cộng của các số."""
         return sum(so) / len(so)
 
+    def maximum(self, a, b):
+        """Trả về số lớn hơn giữa a và b."""
+        return max(a, b)
 
-CACH_DUNG = "Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power A B | sqrt A | average A B..."
+
+CACH_DUNG = "Cách dùng: python calc.py [--version] | add|subtract|multiply|divide|power|maximum A B | sqrt A | average A B..."
 
 
 def chay(argv):
@@ -51,6 +55,7 @@ def chay(argv):
         "power": (may_tinh.luy_thua, 2),
         "sqrt": (may_tinh.can_bac_hai, 1),
         "average": (may_tinh.trung_binh, -1),
+        "maximum": (may_tinh.maximum, 2),
     }
 
     if len(argv) < 2 or argv[1] not in OPERATIONS:

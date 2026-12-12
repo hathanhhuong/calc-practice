@@ -75,6 +75,17 @@ class TestMayTinh(unittest.TestCase):
         exit_code = chay(["calc.py", "average", "a", "b"])
         self.assertEqual(exit_code, 1)
 
+    def test_maximum(self):
+        self.assertEqual(self.may_tinh.maximum(5, 3), 5)
+
+    def test_chay_maximum(self):
+        exit_code = chay(["calc.py", "maximum", "5", "3"])
+        self.assertEqual(exit_code, 0)
+
+    def test_chay_maximum_dau_vao_khong_hop_le(self):
+        exit_code = chay(["calc.py", "maximum", "a", "b"])
+        self.assertEqual(exit_code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,34 @@
         "hooks": [
           { "type": "command", "command": "python .claude/hooks/protect_env.py" }
         ]
+      },
+            {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          { "type": "command", "command": "python .claude/hooks/guard_shell.py" }
+        ]
+      }
+    ],
+        "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "python .claude/hooks/check_syntax.py" }
+        ]
+      }
+    ],"Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python .claude/hooks/stop_tests.py" }
+        ]
+      }
+    ],
+        "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          { "type": "command", "command": "git status --short" }
+        ]
       }
     ]
   }
